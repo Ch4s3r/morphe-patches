@@ -10,15 +10,15 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.ch4s3r"
 
 patches {
     // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "Ch4s3r Patches"
+        description = "Personal Morphe patches"
+        source = "git@github.com:Ch4s3r/morphe-patches.git"
+        author = "Ch4s3r"
         contact = "na"
         website = "na"
         license = "GPLv3"
@@ -31,6 +31,7 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 
 dependencies {
     compileOnly(libs.gson)
+    testImplementation(kotlin("test"))
     patchListGeneratorClasspath(libs.gson)
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
@@ -108,6 +109,10 @@ tasks {
 
     check {
         dependsOn(checkAndroidApi)
+    }
+
+    test {
+        useJUnitPlatform()
     }
 
     // buildAndroid does not depend on check.

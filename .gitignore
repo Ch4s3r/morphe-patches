@@ -132,3 +132,8 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# devenv
+.devenv*
+devenv.local.nix
+.direnv
