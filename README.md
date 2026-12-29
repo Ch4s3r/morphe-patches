@@ -10,6 +10,7 @@ Personal patches for apps I use.
 |-----|-------|--------------|
 | getcards (`io.cards.getcards`) | Authenticator code prompt | Asks for the authenticator app (TOTP) code when logging in. The stock app has no code field and rejects accounts with authenticator 2FA as "wrong email or password". |
 | ÖBB (`at.oebb.ts`) | Reserved coach location | Shows the reserved coach and seats under the train on the ticket, plus the platform, sector and position of the coach in the train, using the live train formation from ÖBB Live. Below it, a plan of the reserved coach marks your seats, from ÖBB's seat map (fetched automatically for your reservation, including Railjets) or, when ÖBB has no seat map for that day, a matching coach layout learned earlier on your device. The seating stays on screen while the card refreshes, so it no longer blanks out mid-load. |
+| Pizzapp (`fisico.pizzapp`) | Remove GDPR consent popup | Stops the Google UMP / GDPR consent dialog from appearing on launch so the app opens straight to the menu. Reports consent as already obtained; client-side only. |
 
 ### How to use these patches
 

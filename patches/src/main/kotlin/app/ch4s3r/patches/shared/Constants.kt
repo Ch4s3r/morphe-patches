@@ -27,3 +27,18 @@ object Constants {
         ),
     )
 }
+
+
+object PizzappConstants {
+    /** Pizzapp — pizza ordering (`fisico.pizzapp`), a Cordova app. */
+    val COMPATIBILITY_PIZZAPP = Compatibility(
+        name = "Pizzapp",
+        packageName = "fisico.pizzapp",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFFC107,
+        targets = listOf(
+            AppTarget(version = "1.9.8.0"),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
+}
