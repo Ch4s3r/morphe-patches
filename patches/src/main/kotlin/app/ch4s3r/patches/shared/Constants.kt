@@ -26,6 +26,17 @@ object Constants {
             AppTarget(version = null, isExperimental = true),
         ),
     )
+
+    val COMPATIBILITY_BEEPER = Compatibility(
+        name = "Beeper",
+        packageName = "com.beeper.android",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x000000,
+        targets = listOf(
+            AppTarget(version = "4.66.2"),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
 }
 
 
