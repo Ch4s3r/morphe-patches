@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/Ch4s3r/morphe-patches/compare/v1.0.1...v1.1.0-dev.1) (2026-12-30)
+
+### ✨ New Features
+
+* Add Pizzapp GDPR consent popup removal patch ([3d360bf](https://github.com/Ch4s3r/morphe-patches/commit/3d360bfab430606e4e7f4794a983334ee864e826))
+
 ## [1.0.1](https://github.com/Ch4s3r/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
