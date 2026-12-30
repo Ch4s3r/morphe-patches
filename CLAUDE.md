@@ -14,13 +14,13 @@ adb -s 37151FDJG003MX push patches/build/libs/patches-*.mpp /sdcard/Download/
 
 Then the user opens it in Morphe Manager (it handles `.mpp` via a `VIEW` intent) and patches the installed app themselves.
 
-Once a patch is **released** (semantic-release publishes it to `main` as a GitHub Release asset + `patches-list.json`), the Manager's GitHub source can instead be added/refreshed over CLI — force the package, or Android hands the link to the browser:
+Once a patch is **released** (semantic-release publishes it to `main` as a GitHub Release asset + `patches-list.json`), the Manager's GitHub source can instead be added/refreshed over CLI:
 
 ```bash
 adb -s 37151FDJG003MX shell am start -a android.intent.action.VIEW -d "https://morphe.software/add-source?github=Ch4s3r/morphe-patches" -p app.morphe.manager
 ```
 
-The source only serves released bundles, so it will not show a patch that is still on a branch / PR — push the `.mpp` for those.
+The `-p app.morphe.manager` is required: the `morphe.software` app link is not verified on this device, so without it Android hands the URL to Chrome instead of the Manager. The source only serves released bundles, so it will not show a patch that is still on a branch / PR — push the `.mpp` for those.
 
 ## Building
 
