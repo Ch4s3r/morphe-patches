@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+### ✨ New Features
+
+* Add Beeper unlock merged chats patch ([91a3f89](https://github.com/Ch4s3r/morphe-patches/commit/91a3f890c14b60cec531005cd3d8ee34944463c0))
+
 ## [1.1.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-30)
 
 ### ✨ New Features

@@ -1,6 +1,16 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **3 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **4 patches** across **4 apps** · back to [README](README.md)
+
+---
+
+## Beeper (com.beeper.android)
+
+**Supported versions:** `4.66.2`
+
+| Patch | Details |
+|---|---|
+| **Unlock merged chats** | Removes the free-tier limit on how many chats can be merged, so chat merging is unrestricted. |
 
 ---
 

@@ -24,13 +24,14 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.1.0](https://github.com/Ch4s3r/morphe-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0](https://github.com/Ch4s3r/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**getcards**](PATCHES.md#getcards-iocardsgetcards) | 1 | `6.3.1` | [`io.cards.getcards`](https://play.google.com/store/apps/details?id=io.cards.getcards) |
-| 2 | [**Pizzapp**](PATCHES.md#pizzapp-fisicopizzapp) | 1 | `1.9.8.0` | [`fisico.pizzapp`](https://play.google.com/store/apps/details?id=fisico.pizzapp) |
-| 3 | [**ÖBB**](PATCHES.md#öbb-atoebbts) | 1 | `5.2645.0.2313.27159` | [`at.oebb.ts`](https://play.google.com/store/apps/details?id=at.oebb.ts) |
+| 1 | [**Beeper**](PATCHES.md#beeper-combeeperandroid) | 1 | `4.66.2` | [`com.beeper.android`](https://play.google.com/store/apps/details?id=com.beeper.android) |
+| 2 | [**getcards**](PATCHES.md#getcards-iocardsgetcards) | 1 | `6.3.1` | [`io.cards.getcards`](https://play.google.com/store/apps/details?id=io.cards.getcards) |
+| 3 | [**Pizzapp**](PATCHES.md#pizzapp-fisicopizzapp) | 1 | `1.9.8.0` | [`fisico.pizzapp`](https://play.google.com/store/apps/details?id=fisico.pizzapp) |
+| 4 | [**ÖBB**](PATCHES.md#öbb-atoebbts) | 1 | `5.2645.0.2313.27159` | [`at.oebb.ts`](https://play.google.com/store/apps/details?id=at.oebb.ts) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
