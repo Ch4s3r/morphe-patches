@@ -16,6 +16,30 @@ devenv shell -- ./gradlew :extensions:extension:test :patches:buildAndroid
 ```
 The `:extensions:extension:test` task is a plain JUnit suite (no `--tests` filter support — it runs them all). Output bundle: `patches/build/libs/patches-*.mpp`.
 
+## Analysing a target app
+Pull the installed APK + splits from the device (rooted, `su` available) and analyse them with `zword` — prefer it over ad-hoc `unzip`+`grep` or other decompilers. These apps ship as APKM multi-split bundles, so pull **every** split, not just the base:
+```bash
+adb -s 37151FDJG003MX shell pm path <package>
+adb -s 37151FDJG003MX pull <each printed /data/app/.../*.apk> ./target-apk/
+# if a split isn't directly pullable, copy it out with root first:
+adb -s 37151FDJG003MX shell su -c 'cp /data/app/.../split_config.xxhdpi.apk /sdcard/'
+adb -s 37151FDJG003MX pull /sdcard/split_config.xxhdpi.apk ./target-apk/
+```
+`zword` imports a path on first use (no manual import/sweep needed) and prints JSON:
+- `zword inspect <file>` — list archive members without extracting (locate DEX, native libs, and for Capacitor/Ionic hybrid apps the `assets/public/*.js` web bundle).
+- `zword find-string <file> <text>` — find an i18n key, error message, or URL.
+- `zword find-function <file> <name> [--contains]` — find a method by name.
+- `zword dex-class-methods <file>` then `zword dex-decompile <file> <method>` (or `zword decompile <file> <name-or-0xaddress> --text`) — decompile to pseudocode.
+
+For web/JS-asset patches (e.g. getcards) the logic is in `assets/public/*.js`, not the DEX: `inspect` the base APK, pull those scripts, and search them for the code the patch rewrites.
+
+## Writing version-agnostic patches
+Prefer patches that survive app updates over ones pinned to one build:
+- In each app's `Compatibility.targets` (`patches/src/main/kotlin/app/ch4s3r/patches/shared/Constants.kt`), keep an `AppTarget(version = null, isExperimental = true)` entry so the patch is offered for any version. Add a concrete `AppTarget(version = "x.y.z")` only to record a build you have verified — don't drop the `null` target to pin to one release.
+- Anchor on stable, semantic markers, not build-specific detail: match i18n/resource keys, stable string literals, and structural shapes (as getcards does with a regex over the minified login-error handler) rather than minified variable names, byte offsets, or line numbers. For smali/`bytecodePatch{}`, anchor fingerprints on behaviour/strings/signatures, not on class or method names the obfuscator renames between releases.
+- Fail loudly: if no anchor matches, `throw PatchException(...)` (getcards throws when it rewrites zero scripts) so a broken patch surfaces at build/apply time instead of silently no-op'ing.
+- After a target-app update, re-pull and rebuild rather than editing for a specific version; only touch the anchors if the update actually moved them.
+
 ## Delivery to the device (Pixel 8 Pro, adb serial `37151FDJG003MX`)
 Never uninstall the app and sideload a re-signed APK — that wipes app data.
 
