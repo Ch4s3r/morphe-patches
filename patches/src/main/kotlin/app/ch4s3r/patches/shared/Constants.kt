@@ -37,6 +37,16 @@ object Constants {
             AppTarget(version = null, isExperimental = true),
         ),
     )
+
+    val COMPATIBILITY_RECIPEKEEPER = Compatibility(
+        name = "Recipe Keeper",
+        packageName = "com.tudorspan.recipekeeper",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0xC0392B,
+        targets = listOf(
+            AppTarget(version = "3.46.1.0"),
+        ),
+    )
 }
 
 
