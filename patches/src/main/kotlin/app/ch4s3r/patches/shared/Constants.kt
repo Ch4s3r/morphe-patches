@@ -15,4 +15,15 @@ object Constants {
             AppTarget(version = null, isExperimental = true),
         ),
     )
+
+    val COMPATIBILITY_OEBB = Compatibility(
+        name = "ÖBB",
+        packageName = "at.oebb.ts",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xE2002A,
+        targets = listOf(
+            AppTarget(version = "5.2645.0.2313.27159"),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
 }
