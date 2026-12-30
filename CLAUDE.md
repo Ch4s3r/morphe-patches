@@ -17,24 +17,26 @@ devenv shell -- ./gradlew :extensions:extension:test :patches:buildAndroid
 The `:extensions:extension:test` task is a plain JUnit suite (no `--tests` filter support — it runs them all). Output bundle: `patches/build/libs/patches-*.mpp`.
 
 ## Delivery to the device (Pixel 8 Pro, adb serial `37151FDJG003MX`)
-Never uninstall the app and sideload a re-signed APK — that wipes app data. Instead push the `.mpp` bundle and let Morphe Manager (`app.morphe.manager`) apply it, and register the bundle as a local source via its import intent so it shows up immediately:
+Never uninstall the app and sideload a re-signed APK — that wipes app data.
+
+The device is rooted (APatch/Magisk, `su` available). **Update the existing local bundle in place** rather than re-importing — the VIEW import intent (`application/zip` → `MainActivity`) creates a *new* local bundle each time and leaves soft-deleted tombstone rows, so it churns the source list. Morphe stores each local bundle as `app_patch_bundles/<uid>/patches.jar`, tracked in the `patch_bundles` table of the `databases/manager` SQLite DB. To update, overwrite that jar and bump the row:
 
 ```bash
-BUNDLE=patches/build/libs/patches-1.0.1.mpp
-adb -s 37151FDJG003MX push "$BUNDLE" /sdcard/Download/
-# Index the file so MediaStore has a content:// URI for it
-adb -s 37151FDJG003MX shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
-  -d "file:///sdcard/Download/$(basename "$BUNDLE")"
-MEDIA_ID=$(adb -s 37151FDJG003MX shell content query --uri content://media/external/file \
-  --projection _id --where "_display_name=\\'$(basename "$BUNDLE")\\'" | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
-# Fire Morphe Manager's add-source VIEW intent (force-stop first so it re-reads the intent on a fresh start)
-adb -s 37151FDJG003MX shell am force-stop app.morphe.manager
-adb -s 37151FDJG003MX shell am start -n app.morphe.manager/.MainActivity \
-  -a android.intent.action.VIEW -d "content://media/external/file/$MEDIA_ID" \
-  -t application/zip --grant-read-uri-permission -f 0x14000000
+UID=441620514   # the canonical local "Ch4s3r Patches" bundle uid; check: sqlite3 manager "SELECT uid,name,source,removed FROM patch_bundles WHERE source='local' AND removed=0;"
+D=/data/data/app.morphe.manager/databases/manager
+BDIR=/data/data/app.morphe.manager/app_patch_bundles/$UID
+adb -s 37151FDJG003MX push patches/build/libs/patches-1.0.1.mpp /data/local/tmp/patches-new.mpp
+adb -s 37151FDJG003MX shell "su -c '
+  am force-stop app.morphe.manager;
+  cp /data/local/tmp/patches-new.mpp $BDIR/patches.jar;
+  chown u0_a433:u0_a433_cache $BDIR/patches.jar; chmod 400 $BDIR/patches.jar;
+  rm -rf $BDIR/oat;   # drop the stale AOT cache so the new jar is re-optimized
+  sqlite3 $D \"UPDATE patch_bundles SET updated_at=\$(date +%s)000 WHERE uid=$UID; PRAGMA wal_checkpoint(TRUNCATE);\";
+  rm -f /data/local/tmp/patches-new.mpp
+'"
 ```
 
-Morphe Manager accepts the `.mpp` as a local patch-bundle source through `MainActivity`'s `VIEW` intent filter (schemes `file`/`content`; types `application/zip`, `application/octet-stream`, `application/vnd.ms-project`, `application/java-archive`). Each import adds a new local bundle (e.g. "Ch4s3r Patches (2)"); disable the stale one in Morphe Manager. The `https://morphe.software/add-source` deep link is for remote sources, not a local file.
+Force-stop before touching the DB (WAL), back it up to `/data/local/tmp` first, and `PRAGMA foreign_keys=ON` when deleting bundle rows (dependent tables cascade). Note the app's data-dir owner uid (`u0_a433` here) can change on reinstall — read it from `ls -la $BDIR` before chowning. The `https://morphe.software/add-source` deep link is for remote sources, not a local file.
 
 ## Code style
 - Install tooling via `nix shell` (`nix search nixpkgs <app>`). Use `zword` for decompiling.
