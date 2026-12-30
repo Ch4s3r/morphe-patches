@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-30)
+
+### ✨ New Features
+
+* **recipekeeper:** unlock Recipe Keeper Pro ([8d6ae2d](https://github.com/Ch4s3r/morphe-patches/commit/8d6ae2dde28c00223c8e763e772c258128895dc6))
+
 ## [1.2.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 ### ✨ New Features
