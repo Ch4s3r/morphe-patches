@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.0...v1.4.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **recipekeeper:** keep the AOT images so the patched app starts ([8b91609](https://github.com/Ch4s3r/morphe-patches/commit/8b91609f3ff3892771e0151723f95047e0fc5a12))
+
 ## [1.4.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-31)
 
 ### ✨ New Features
