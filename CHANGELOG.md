@@ -1,3 +1,9 @@
+## [1.4.2](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.1...v1.4.2) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **recipekeeper:** read the assemblies from base.apk so root mount works ([c6dd8e5](https://github.com/Ch4s3r/morphe-patches/commit/c6dd8e58b0a75424b6c1b0a334ace242d6f0d295))
+
 ## [1.4.1](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.0...v1.4.1) (2027-01-01)
 
 ### 🐛 Bug Fixes
