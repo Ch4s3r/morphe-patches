@@ -16,6 +16,8 @@ val recipeKeeperProUnlockPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_RECIPEKEEPER)
 
+    dependsOn(readAssembliesFromBaseApkPatch)
+
     execute {
         val store = resourceFile(ASSEMBLY_STORE)
         if (!store.exists()) {
