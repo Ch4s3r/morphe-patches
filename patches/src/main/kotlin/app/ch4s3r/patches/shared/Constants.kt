@@ -59,6 +59,17 @@ object Constants {
         ),
     )
 
+    val COMPATIBILITY_PARCELS = Compatibility(
+        name = "Parcels",
+        packageName = "com.brightstripe.parcels",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFF6F35,
+        targets = listOf(
+            AppTarget(version = "4.0.16"),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
+
     val COMPATIBILITY_MY_RECIPE_BOX = Compatibility(
         name = "My Recipe Box",
         packageName = "fr.recettetek",
