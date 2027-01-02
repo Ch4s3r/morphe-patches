@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.2...v1.5.0) (2027-01-02)
+
+### ✨ New Features
+
+* **my-recipe-box:** unlock all features via the premium state chokepoint ([5c3fdaf](https://github.com/Ch4s3r/morphe-patches/commit/5c3fdaf0c267289f22259639c9f5cc6b3524305a))
+
 ## [1.4.2](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.1...v1.4.2) (2027-01-01)
 
 ### 🐛 Bug Fixes
