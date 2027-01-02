@@ -26,16 +26,17 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.5.0](https://github.com/Ch4s3r/morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**6 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.0](https://github.com/Ch4s3r/morphe-patches/releases/tag/v1.6.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**7 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Beeper**](PATCHES.md#beeper-combeeperandroid) | 1 | `4.66.2` | [`com.beeper.android`](https://play.google.com/store/apps/details?id=com.beeper.android) |
 | 2 | [**getcards**](PATCHES.md#getcards-iocardsgetcards) | 1 | `6.3.1` | [`io.cards.getcards`](https://play.google.com/store/apps/details?id=io.cards.getcards) |
 | 3 | [**My Recipe Box**](PATCHES.md#my-recipe-box-frrecettetek) | 1 | `8.11.7` | [`fr.recettetek`](https://play.google.com/store/apps/details?id=fr.recettetek) |
-| 4 | [**Pizzapp**](PATCHES.md#pizzapp-fisicopizzapp) | 1 | `1.9.8.0` | [`fisico.pizzapp`](https://play.google.com/store/apps/details?id=fisico.pizzapp) |
-| 5 | [**Recipe Keeper**](PATCHES.md#recipe-keeper-comtudorspanrecipekeeper) | 1 | `3.46.1.0` | [`com.tudorspan.recipekeeper`](https://play.google.com/store/apps/details?id=com.tudorspan.recipekeeper) |
-| 6 | [**ÖBB**](PATCHES.md#öbb-atoebbts) | 1 | `5.2645.0.2313.27159` | [`at.oebb.ts`](https://play.google.com/store/apps/details?id=at.oebb.ts) |
+| 4 | [**Napper**](PATCHES.md#napper-comnapper) | 1 | `6.123.0` | [`com.napper`](https://play.google.com/store/apps/details?id=com.napper) |
+| 5 | [**Pizzapp**](PATCHES.md#pizzapp-fisicopizzapp) | 1 | `1.9.8.0` | [`fisico.pizzapp`](https://play.google.com/store/apps/details?id=fisico.pizzapp) |
+| 6 | [**Recipe Keeper**](PATCHES.md#recipe-keeper-comtudorspanrecipekeeper) | 1 | `3.46.1.0` | [`com.tudorspan.recipekeeper`](https://play.google.com/store/apps/details?id=com.tudorspan.recipekeeper) |
+| 7 | [**ÖBB**](PATCHES.md#öbb-atoebbts) | 1 | `5.2645.0.2313.27159` | [`at.oebb.ts`](https://play.google.com/store/apps/details?id=at.oebb.ts) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

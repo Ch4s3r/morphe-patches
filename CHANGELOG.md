@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.5.0...v1.6.0) (2027-01-02)
+
+### ✨ New Features
+
+* **napper:** unlock premium via the Hermes entitlement gate ([99003f6](https://github.com/Ch4s3r/morphe-patches/commit/99003f6c8591df001bf2198bed367dbde3c6b9c5))
+
 ## [1.5.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.4.2...v1.5.0) (2027-01-02)
 
 ### ✨ New Features

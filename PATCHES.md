@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **6 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0** (`main`) · **7 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -31,6 +31,16 @@
 | Patch | Details |
 |---|---|
 | **Unlock all features** | Unlocks every premium feature (unlimited recipes and imports, premium export and the ad-free app) by pinning the app's premium state to purchased: the state setter always reports premium and the state starts out premium, so every feature gate reads an active licence. Client-side only, for testing on your own device. |
+
+---
+
+## Napper (com.napper)
+
+**Supported versions:** `6.123.0`
+
+| Patch | Details |
+|---|---|
+| **Unlock Napper Premium** | Unlocks all premium features (personalized sleep programs, sleep insights, trends and stats, sleep sounds and more) by making the app's entitlement check report an active premium plan without a purchase. Client-side only, for testing on your own device. |
 
 ---
 
