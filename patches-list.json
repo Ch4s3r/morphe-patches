@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "patches": [
     {
       "name": "Authenticator code prompt",
@@ -121,6 +121,40 @@
           "targets": [
             {
               "version": "6.123.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Parcels Premium",
+      "description": "Unlocks all premium features (unlimited parcels, premium parcel benefits, the full push-notification scope and more) by pinning the phone's installation tier to VERIFIED: every read of the server-assigned tier in the Hermes bundle reports a verified phone, so the free-tier parcel cap and the premium gates never engage. Client-side only, for testing on your own device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brightstripe.parcels",
+          "name": "Parcels",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF6F35",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.16",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

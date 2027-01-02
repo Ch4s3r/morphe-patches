@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0** (`main`) · **7 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0** (`main`) · **8 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -41,6 +41,16 @@
 | Patch | Details |
 |---|---|
 | **Unlock Napper Premium** | Unlocks all premium features (personalized sleep programs, sleep insights, trends and stats, sleep sounds and more) by making the app's entitlement check report an active premium plan without a purchase. Client-side only, for testing on your own device. |
+
+---
+
+## Parcels (com.brightstripe.parcels)
+
+**Supported versions:** `4.0.16`
+
+| Patch | Details |
+|---|---|
+| **Unlock Parcels Premium** | Unlocks all premium features (unlimited parcels, premium parcel benefits, the full push-notification scope and more) by pinning the phone's installation tier to VERIFIED: every read of the server-assigned tier in the Hermes bundle reports a verified phone, so the free-tier parcel cap and the premium gates never engage. Client-side only, for testing on your own device. |
 
 ---
 

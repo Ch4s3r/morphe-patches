@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.6.0...v1.7.0) (2027-01-02)
+
+### ✨ New Features
+
+* **parcels:** unlock premium via the Hermes installation-tier gate ([4017cc8](https://github.com/Ch4s3r/morphe-patches/commit/4017cc83b6bd60d983db130f206e801733c6392e))
+
 ## [1.6.0](https://github.com/Ch4s3r/morphe-patches/compare/v1.5.0...v1.6.0) (2027-01-02)
 
 ### ✨ New Features
