@@ -3,7 +3,7 @@
 Personal Morphe (ReVanced-style Android APK patching) patches. Framework: `Ch4s3r/morphe-patches` on github.com.
 
 ## Workflow
-- Feature branch → PR into `dev` → semantic-release publishes to `main`.
+- Feature branch → PR into `main` → semantic-release publishes the release.
 - Patches are Kotlin: `patch{}` for web/JS-asset rewrites via `resourceFile`, `bytecodePatch{}` for smali.
 - Each app's Compatibility lives in `patches/src/main/kotlin/app/ch4s3r/patches/shared/Constants.kt`.
 - Extension logic (runtime Java injected into the app) lives in `extensions/extension/src/main/java/app/ch4s3r/extension/<app>/`.
