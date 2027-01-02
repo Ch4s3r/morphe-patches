@@ -64,6 +64,17 @@ in
       scripts.test-myrecipebox.exec = ''
         exec python3 "$DEVENV_ROOT/emulator-tests/myrecipebox.py" "$@"
       '';
+
+      scripts.test-napper.exec = ''
+        exec python3 "$DEVENV_ROOT/emulator-tests/napper.py" "$@"
+      '';
+
+      enterTest = ''
+        test-napper \
+          "$DEVENV_ROOT/target-apk/napper/napper-6.123.0.apks" \
+          "$DEVENV_ROOT/patches/build/libs/patches-1.6.0.mpp" \
+          --seed-data "$DEVENV_ROOT/target-apk/napper/napper-account.tgz"
+      '';
     };
   };
 }

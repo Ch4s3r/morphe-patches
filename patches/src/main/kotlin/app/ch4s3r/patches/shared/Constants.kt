@@ -48,6 +48,17 @@ object Constants {
         ),
     )
 
+    val COMPATIBILITY_NAPPER = Compatibility(
+        name = "Napper",
+        packageName = "com.napper",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x21224B,
+        targets = listOf(
+            AppTarget(version = "6.123.0"),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
+
     val COMPATIBILITY_MY_RECIPE_BOX = Compatibility(
         name = "My Recipe Box",
         packageName = "fr.recettetek",
