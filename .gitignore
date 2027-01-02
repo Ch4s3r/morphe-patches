@@ -140,3 +140,7 @@ devenv.local.nix
 
 ### Emulator test artifacts
 target-apk/
+
+### Local tooling
+.claude/
+__pycache__/
